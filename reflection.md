@@ -25,12 +25,6 @@ Jenkins is better when a company has old systems and needs full control. The art
 For example, a company's app runs on its own servers, and its rules say the code can't go to an outside cloud. GitHub Actions is built for the cloud, so it doesn't fit. Jenkins can run on the company's own machines. It also has 3,000+ plugins, so it can connect to almost any tool. It costs more to maintain, but it is the only option that follows the company's rules.
 _________________________________________________________________________________________________
 5. Personal Connection
-In my rest-countries project (React + TypeScript), I deployed by hand. After changing the code, I ran npm run build myself and then uploaded the dist folder. I never ran checks first, so a broken version could have gone live.
+In my rest-countries project (React + TypeScript), one manual step was running npm run build on my own computer before pushing my code. This command checks for type errors and builds the final site. I had to remember to run it every time, and I had to read the terminal output myself to see if something broke. If I forgot, a broken version could be pushed and deployed.
 
-With GitHub Actions, every push to main would automatically:
-
-Install the packages and run the checks.
-Build the project.
-Deploy it only if everything passed.
-This saves time, and I can't forget a step. It is the same mistake that caused the outage in our scenario.
-
+A CI/CD pipeline with GitHub Actions would do this automatically. On every push, it would install the packages, run the type check and build, and show a green check or red X on GitHub. If the build passes, it could deploy the site. This would save time and make sure broken code never goes live, even when I forget. It is the same kind of forgotten-step mistake that caused the outage in the scenario.
